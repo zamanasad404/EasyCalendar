@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Easy Calendar</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#000000">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="A visual calendar with reminders designed for people with learning disabilities.">
+</head>
+<body>
+  <header>
+    <h1 aria-live="polite">Easy Calendar</h1>
+    <div class="togglebar" role="group" aria-label="Quick settings"><a id="premiumBtn" class="badge" href="premium.html" aria-label="Go Premium">Go Premium</a>
+      <label><input type="checkbox" id="highContrast"> High contrast</label>
+      <label><input type="checkbox" id="bigText"> Big text</label>
+      <label><input type="checkbox" id="lockToggle"> Carer lock</label>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Add a new activity">
+  <label class="file-pill" for="taskImage">📷 Add picture</label>
+  <input id="taskImage" class="hide-input" type="file" accept="image/*" capture="environment" aria-label="Choose a picture">
+      <input id="taskTitle" type="text" inputmode="text" placeholder="What? (e.g., Brush teeth)" aria-label="Activity title">
+      <select id="taskEmoji" aria-label="Choose a picture">
+        <option value="🪥">🪥 Brush</option>
+        <option value="🍽️">🍽️ Eat</option>
+        <option value="🛁">🛁 Wash</option>
+        <option value="💊">💊 Medicine</option>
+        <option value="🚶">🚶 Walk</option>
+        <option value="🏫">🏫 School</option>
+        <option value="🏥">🏥 Appointment</option>
+        <option value="🛏️">🛏️ Sleep</option>
+        <option value="🧹">🧹 Clean</option>
+        <option value="🎮">🎮 Play</option>
+        <option value="📚">📚 Study</option>
+        <option value="🚌">🚌 Travel</option>
+      </select>
+      <input id="taskTime" type="time" aria-label="Time">
+      <select id="taskDay" aria-label="Day">
+        <option value="today">Today</option>
+        <option value="monday">Monday</option>
+        <option value="tuesday">Tuesday</option>
+        <option value="wednesday">Wednesday</option>
+        <option value="thursday">Thursday</option>
+        <option value="friday">Friday</option>
+        <option value="saturday">Saturday</option>
+        <option value="sunday">Sunday</option>
+      </select>
+      <button id="addBtn">Add</button>
+      <button id="templateMorning" class="badge" title="Add morning routine">+ Morning routine</button>
+      <button id="templateEvening" class="badge" title="Add evening routine">+ Evening routine</button>
+<button id="openCarer" class="badge" title="Open carer page">Carer add link</button>
+    </section>
+
+    <section aria-label="Today" class="grid" id="cards"></section>
+
+    <p class="small" id="emptyHint">No activities yet. Add one above.</p>
+
+    <button id="fab" aria-label="Speak day plan">🔊 Read out day</button>
+  </main>
+
+  <footer>
+    <span class="small">Tip: Tap a card to mark done. Long-press to reorder. Tap 🔔 to set a reminder.</span>
+  </footer>
+
+  <dialog id="pinDialog" aria-label="Enter PIN">
+    <form method="dialog">
+      <p><strong>Carer lock</strong></p>
+      <p>Enter 4-digit PIN (set a new one if blank):</p>
+      <input id="pinInput" type="password" inputmode="numeric" pattern="\\d*" maxlength="4" aria-label="PIN">
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button id="pinSave" value="ok">OK</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

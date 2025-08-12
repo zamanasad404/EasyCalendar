@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Go Premium — Easy Calendar</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Unlock Premium features in Easy Calendar.">
+  <!-- PayPal SDK: replace YOUR_PAYPAL_CLIENT_ID below -->
+  <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&vault=true&intent=subscription&currency=GBP"></script>
+</head>
+<body>
+  <header>
+    <h1>Easy Calendar Premium</h1>
+    <a class="badge" href="index.html" aria-label="Back">← Back</a>
+  </header>
+  <main>
+    <section class="card" aria-label="Premium benefits">
+      <p><strong>Premium (£1.99/month)</strong> unlocks:</p>
+      <ul>
+        <li>Unlimited tasks (free is 10 per day)</li>
+        <li>Add your own <strong>photos</strong> to activities</li>
+        <li><strong>Carer Add</strong> links (add from a carer’s phone)</li>
+        <li>Priority for new features (recurring, export/backup)</li>
+      </ul>
+      <p class="small">Subscriptions are handled by PayPal. You can cancel anytime in your PayPal account.</p>
+    </section>
+    <section class="card" aria-label="Subscribe">
+      <div id="paypal-button-container" style="max-width:420px;"></div>
+      <p id="status" class="small"></p>
+    </section>
+    <section class="card" aria-label="Already subscribed">
+      <p>Already subscribed? Tap below to restore on this device.</p>
+      <div class="row">
+        <input id="restoreId" type="text" placeholder="Paste PayPal Subscription ID" aria-label="PayPal subscription ID">
+        <button id="restoreBtn">Restore</button>
+      </div>
+      <p class="small">Note: This fast setup doesn’t verify status with PayPal. For secure verification we’d use a tiny server.</p>
+    </section>
+  </main>
+  <script src="premium.js"></script>
+</body>
+</html>

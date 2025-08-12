@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Carer Add — Easy Calendar</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Carer form to create a shareable add-to-calendar link.">
+</head>
+<body>
+  <header>
+    <h1>Carer Add</h1>
+    <a href="index.html" class="badge" aria-label="Back to app">← Back</a>
+  </header>
+  <main>
+    <section class="card" aria-label="Create a carer add link">
+      <div class="row" style="flex-wrap:wrap; gap:12px;">
+        <input id="cTitle" type="text" placeholder="What? (e.g., GP appointment)" aria-label="Title">
+        <input id="cTime" type="time" aria-label="Time">
+        <select id="cEmoji" aria-label="Emoji">
+          <option>📌</option><option>🏥</option><option>💊</option><option>🚌</option><option>📚</option><option>🎮</option>
+        </select>
+        <input id="cDay" type="date" aria-label="Date">
+        <button id="makeLink">Generate link</button>
+      </div>
+      <p class="small">Share this link with the person you're supporting (WhatsApp, SMS, email). When they tap it on their device, the task is added automatically.</p>
+      <input id="genUrl" type="text" readonly aria-label="Generated link">
+      <div class="row">
+        <button id="copyBtn">Copy link</button>
+        <button id="shareBtn">Share</button>
+      </div>
+    </section>
+    <section class="card">
+      <p class="small"><strong>How it works:</strong> This page creates a special URL with the task details. The main app reads that link and adds the task on the device where it's opened. No accounts, no cloud.</p>
+    </section>
+  </main>
+  <script>if(!localStorage.getItem('premium')) location.href='premium.html';</script>
+  <script src="carer.js"></script>
+</body>
+</html>
